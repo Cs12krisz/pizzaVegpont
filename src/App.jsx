@@ -12,7 +12,6 @@ const Pizzak = ({pizzak}) => (
       <div className='card' key={index}>
         <div className='card-body'>
           <h2>{pizza.name}</h2>
-          <Link to={"/egypizza/" + pizza.id}>
           <img 
             style={{
               maxWidth: "1024px"
@@ -20,7 +19,8 @@ const Pizzak = ({pizzak}) => (
             src={pizza.image_url} 
             alt="A pizzáról egy fénykép" 
             />
-            </Link>
+            <br />
+          <Link to={"/egypizza/" + pizza.id}><i className='bi bi-eye'></i>Részletek</Link>
         </div>
         <br/>
       </div>
