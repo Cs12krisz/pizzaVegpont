@@ -1,38 +1,38 @@
 import { useState, useEffect } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import schoolLogo from './assets/kando.jpg'
+import {Link, Route, Routes} from "react-router-dom"
+import { EgyPizza } from './EgyPizza.jsx';
 import './App.css'
 
 
-const Pizzak = ({pizzak}) => {
-
-  return (
+const Pizzak = ({pizzak}) => (
     <>
+    <div className='card-container'>
     {pizzak.map(
       (pizza, index) => (
-      <div key={index}>
-        <div>
-          <h1>{pizza.id}</h1>
+      <div className='card' key={index}>
+        <div className='card-body'>
           <h2>{pizza.name}</h2>
+          <Link to={"/egypizza/" + pizza.id}>
           <img 
             style={{
               maxWidth: "1024px"
             }} 
             src={pizza.image_url} 
-            alt="Pizzáról egy fénykép" />
+            alt="A pizzáról egy fénykép" 
+            />
+            </Link>
         </div>
         <br/>
       </div>
     ))}
+    </div>
     </>
-  )
-}
+  );
 
 
 export const App = () => {
-  const [adatok, setAdatok] = useState([])
-  const [serverURL, setServerURL] = useState("https://pizza.sulla.hu/pizza")
+  const [adatok, setAdatok] = useState([]);
+  const serverURL = "https://pizza.sulla.hu/pizza";
 
 
   useEffect(() => {
@@ -43,7 +43,11 @@ export const App = () => {
 
   return (
     <>
-     <Pizzak pizzak={adatok}/>
+    <Routes>
+      <Route path='/' element={<Pizzak pizzak={adatok}/>}></Route>
+      <Route path='/egypizza/:pizzaId' element={<EgyPizza/>}></Route>
+    </Routes>
+
     </>
   )
 }
